@@ -9,10 +9,13 @@ const queue = [
   "/",
   "/kontak",
   "/kebijakan-privasi",
-  "/produk?demo=1",
+  "/produk",
+  "/proyek",
+  "/kontak?produk=pelat-tactile-stainless-steel&sku=TI-SS-25&jenis=teknis",
   "/produk?demo=1&fungsi=guiding&bentuk=tiles",
   "/produk?demo=1&fungsi=guiding&bentuk=studs",
   "/panduan?topik=Fungsi",
+  "/produk/pelat-tactile-stainless-steel?model=model-25",
 ];
 const visited = new Set(),
   results = [],
@@ -46,7 +49,7 @@ while (queue.length) {
   assert.ok(meta(html, "description"), `${route}: description`);
   assert.ok(
     meta(html, "robots")?.includes(
-      new URL(route, base).pathname.startsWith("/panduan/") ||
+      (new URL(route, base).pathname === "/produk" && route.includes("?")) ||
         route === "/kebijakan-privasi" ||
         process.env.EXPECT_NOINDEX === "true"
         ? "noindex"
@@ -64,7 +67,7 @@ while (queue.length) {
     const wa = new URL(decode(href));
     assert.equal(
       wa.pathname,
-      "/" + (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6281222952857"),
+      "/" + (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6282214922270"),
       `${route}: approved WhatsApp destination`,
     );
     assert.ok(wa.searchParams.get("text"), `${route}: contextual message`);
@@ -87,11 +90,25 @@ while (queue.length) {
     canonicals.set(title, canonical);
   }
   if (route === "/kontak") {
-    assert.ok(!html.includes("<form"), "Contact must not capture leads");
+    assert.ok(html.includes('id="rfq"'), "Contact includes the RFQ form");
     assert.ok(!html.includes("mailto:"), "No unapproved email");
   }
+  if (route === "/produk") {
+    assert.equal([...html.matchAll(/class="product-card"/g)].length, 14);
+    assert.ok(!html.includes("Terapkan filter"));
+  }
+  if (route.includes("sku=TI-SS-25")) {
+    assert.ok(html.includes('name="sku"') && html.includes('value="TI-SS-25"'));
+  }
+  if (route.includes("model=model-25")) {
+    assert.ok(html.includes("Spesifikasi") && html.includes("TI-SS-25"));
+  }
+  assert.ok(
+    !html.includes("ablinoxprecision.com"),
+    `${route}: no public OEM links`,
+  );
   if (route.includes("fungsi=guiding&bentuk=tiles"))
-    assert.equal([...html.matchAll(/class="product-card"/g)].length, 1);
+    assert.equal([...html.matchAll(/class="product-card"/g)].length, 6);
   if (route.includes("fungsi=guiding&bentuk=studs"))
     assert.ok(html.includes("Tidak ada produk yang sesuai."));
   for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
@@ -122,9 +139,9 @@ for (const route of [
   "/produk/tidak-ada",
   "/produk/fungsi/tidak-ada",
   "/produk/material/tidak-ada",
-  "/produk/material/beton",
   "/produk/contoh-beton-guiding",
   "/panduan/tidak-ada",
+  "/proyek/tidak-ada",
 ]) {
   const response = await fetch(new URL(route, base));
   const html = await response.text();
@@ -145,11 +162,11 @@ const report = {
     "Preview and unapproved articles/privacy remain noindex; public production pages indexable.",
   ],
 };
-await mkdir("docs/qa", { recursive: true });
-await writeFile(
-  "docs/qa/latest-smoke.json",
-  JSON.stringify(report, null, 2) + "\n",
-);
-console.log(
-  `\n${results.length} route checks passed. Report: docs/qa/latest-smoke.json`,
-);
+if (process.env.QA_REPORT !== "off") {
+  await mkdir("docs/qa", { recursive: true });
+  await writeFile(
+    "docs/qa/latest-smoke.json",
+    JSON.stringify(report, null, 2) + "\n",
+  );
+}
+console.log(`\n${results.length} route checks passed.`);

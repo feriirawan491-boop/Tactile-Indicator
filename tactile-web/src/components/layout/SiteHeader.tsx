@@ -6,9 +6,8 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { stripLocalePath } from "@/i18n/core";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { navigation } from "@/config/navigation";
-import { WhatsAppCTA } from "@/components/conversion/WhatsAppCTA";
 export function SiteHeader() {
   const { t: tr, href: localizeHref } = useI18n();
 
@@ -55,7 +54,9 @@ export function SiteHeader() {
         <div className="header-actions">
           <LanguageSwitcher />
           <div className="header-contact">
-            <WhatsAppCTA label="Konsultasi WhatsApp" />
+            <Link className="button" href={localizeHref("/kontak")}>
+              {tr("Minta penawaran")}
+            </Link>
           </div>
         </div>
         <button
@@ -95,15 +96,10 @@ export function SiteHeader() {
                 }
               >
                 {tr(n.label)}
-                <ArrowUpRight size={18} />
+                <ArrowRight size={18} />
               </Link>
             ))}
           </nav>
-          <p>
-            {tr("Permukaan yang membantu.")}
-            <br />
-            {tr("Ruang yang lebih terarah.")}
-          </p>
         </dialog>
       </div>
     </header>

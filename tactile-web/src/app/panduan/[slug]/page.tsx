@@ -48,11 +48,6 @@ export default async function ArticlePage({ params }: Props) {
           </p>
           <h1>{tr(article.title)}</h1>
           <p className="article-lead">{tr(article.summary)}</p>
-          {!article.approved && (
-            <span className="draft-badge">
-              {tr("DRAFT EDUKASI · BELUM DIREVIEW KLIEN")}
-            </span>
-          )}
         </header>
         <div className="article-layout">
           <nav className="article-toc" aria-label={tr("Daftar isi")}>
@@ -95,15 +90,10 @@ export default async function ArticlePage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
-                <p>
-                  {tr(
-                    "Rujukan luar negeri digunakan untuk pengantar. Persyaratan proyek dan regulasi setempat perlu ditinjau sebelum publikasi atau penerapan.",
-                  )}
-                </p>
               </section>
             )}
             <aside className="article-callout">
-              <h2>{tr("Lanjutkan eksplorasi.")}</h2>
+              <h2>{tr("Produk dan panduan terkait")}</h2>
               {article.relatedLinks.map((l) => (
                 <Link
                   key={l.href}

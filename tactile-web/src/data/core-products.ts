@@ -1,4 +1,8 @@
 import { referenceProducts, referenceMaterials } from "./reference-products.ts";
+import {
+  guidingBlockMaterials,
+  guidingBlockProducts,
+} from "./guiding-block-products.ts";
 import dataset from "./references/ablinox/products.json" with { type: "json" };
 import type { ProductCardView } from "../types/product";
 // Families organise similar catalogue listings, not a claim that technical models are identical.
@@ -13,7 +17,7 @@ const families: {
     slug: "pelat-tactile-stainless-steel",
     name: "Pelat Tactile Stainless Steel",
     en: "Stainless Steel Tactile Tiles",
-    ids: [1, 25, 35, 36],
+    ids: [1, 25],
     pattern: "Pelat modular dengan pilihan pola garis atau titik sesuai model.",
   },
   {
@@ -42,7 +46,7 @@ const families: {
     slug: "stud-stainless-steel",
     name: "Tactile Stud Stainless Steel",
     en: "Stainless Steel Tactile Stud",
-    ids: [7, 8, 9, 12, 14, 15, 17, 22, 24, 26, 31, 32, 33],
+    ids: [7, 8, 9, 12, 14, 15, 17, 22, 24, 26, 31, 32, 33, 35, 36],
     pattern:
       "Titik individual; detail permukaan dan pengikat berbeda menurut model.",
   },
@@ -76,7 +80,7 @@ const families: {
       "Stud dengan pola ulir. Tanyakan detail bentuk dan sistem pengikat untuk model pilihan Anda.",
   },
 ];
-export const coreProducts: ProductCardView[] = families.map((family) => {
+const stainlessSteelProducts: ProductCardView[] = families.map((family) => {
   const models = family.ids.map((id) => ({
     source: dataset.products[id - 1],
     product: referenceProducts[id - 1],
@@ -100,17 +104,19 @@ export const coreProducts: ProductCardView[] = families.map((family) => {
       ...(/black/i.test(source.name) ? ["black"] : []),
       ...(finishOptions.some((f) => /^natural$/i.test(f)) ? ["natural"] : []),
     ];
+    const modelNumber = String(source.id).padStart(2, "0");
+    const generated = source.id === 8 || source.id === 37;
     return {
       id: `model-${String(source.id).padStart(2, "0")}`,
-      label: `Model ${String(source.id).padStart(2, "0")}${grades.length ? ` · ${grades.join(" / ")}` : ""}${finishes.length ? " · Hitam" : ""}`,
+      label: `TI-SS-${String(source.id).padStart(2, "0")}`,
       specs: product.specs,
-      sourceUrl: source.source_url,
       grades,
       finishes,
       finishOptions,
       image: {
-        src: `/images/products/ablinox-cropped/model-${String(source.id).padStart(2, "0")}.webp`,
-        alt: `${family.name} — model ${source.id}, foto referensi pemasok`,
+        src: `/images/products/stainless-models/model-${modelNumber}${generated ? "-illustration" : ""}.webp`,
+        alt: `${family.name} TI-SS-${modelNumber}`,
+        generated,
       },
     };
   });
@@ -121,24 +127,30 @@ export const coreProducts: ProductCardView[] = families.map((family) => {
     legacySlugs: models.map((m) => m.product.slug),
     name: family.name,
     englishName: family.en,
-    imageKind: "official",
-    image: variants[0].image,
-    gallery: variants.map((v) => v.image),
+    imageKind: variants[0].image.generated ? "generated" : "official",
+    image: variants.find((v) => v.image)?.image ?? null,
+    gallery: variants.flatMap((v) => (v.image ? [v.image] : [])),
     variants,
     grades: [...new Set(variants.flatMap((v) => v.grades))],
     finishes: [...new Set(variants.flatMap((v) => v.finishes))],
     specs: [{ label: "Material", value: "Stainless steel" }],
-    shortDescription: `${family.pattern} Jelajahi ${variants.length} pilihan model, cek ukurannya, lalu tanyakan penawaran untuk kebutuhan Anda.`,
-    description: `${family.pattern} Pilih model untuk melihat ukuran, material, dan cara pemasangannya. Jika masih ragu, kirim pilihan Anda melalui WhatsApp agar kita bisa membahas spesifikasinya sebelum memesan.`,
+    shortDescription: family.pattern,
+    description: family.pattern,
     applicationNotes: [
       "Penempatan mengikuti rancangan jalur dan kondisi permukaan proyek.",
       "Konfirmasikan dimensi, pengikat, grade, finishing, MOQ, lead time, sampel, serta dokumen teknis untuk model yang dipilih.",
     ],
   };
 });
+export const coreProducts = [
+  ...stainlessSteelProducts,
+  ...guidingBlockProducts,
+];
 export const legacyProductRoutes = referenceProducts.map((product, index) => ({
   slug: product.slug,
-  target: coreProducts.find((f) => f.legacySlugs?.includes(product.slug))!.slug,
+  target: stainlessSteelProducts.find((f) =>
+    f.legacySlugs?.includes(product.slug),
+  )!.slug,
   model: `model-${String(index + 1).padStart(2, "0")}`,
 }));
-export const coreMaterials = referenceMaterials;
+export const coreMaterials = [...referenceMaterials, ...guidingBlockMaterials];

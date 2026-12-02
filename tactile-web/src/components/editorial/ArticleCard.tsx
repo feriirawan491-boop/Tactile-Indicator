@@ -9,11 +9,10 @@ export async function ArticleCard({ article }: { article: Article }) {
       <Link href={localizeHref(`/panduan/${article.slug}`)}>
         <div className="guide-top">
           <span>{tr(article.topic.toUpperCase())}</span>
-          <span>{tr("DRAFT EDUKASI")}</span>
         </div>
         <h3>{tr(article.title)}</h3>
         <p>{tr(article.summary)}</p>
-        <span className="text-link">{tr("Baca panduan ↗")}</span>
+        <span className="text-link">{tr("Baca panduan")} →</span>
       </Link>
     </article>
   );

@@ -374,8 +374,7 @@
 .gallery-main img {
   object-fit: contain;
 }
-.product-card > a {
-  height: 100%;
+.product-card {
   display: flex;
   flex-direction: column;
 }

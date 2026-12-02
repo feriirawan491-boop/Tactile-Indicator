@@ -30,5 +30,14 @@ export const steps = [
     "Kenali penggunaan",
     "Perhatikan lokasi, permukaan, dan kebutuhan pemasangan.",
   ],
-  ["Periksa spesifikasi", "Cek ukuran dan model, lalu tanyakan penawaran melalui WhatsApp."],
+  [
+    "Periksa spesifikasi",
+    "Cek ukuran dan model, lalu tanyakan penawaran melalui WhatsApp.",
+  ],
+];
+
+export const featuredProductSlugs = [
+  "pelat-tactile-stainless-steel",
+  "stud-stainless-steel",
+  "guiding-block-beton",
 ];

@@ -15,7 +15,7 @@ const bodyFont = Plus_Jakarta_Sans({
   variable: "--font-body",
   display: "swap",
 });
-import { company } from "@/config/company";
+import { company, whatsappConfig } from "@/config/company";
 import { JsonLd } from "@/components/JsonLd";
 import { SurfacePattern } from "@/components/ui/SurfacePattern";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -77,19 +77,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <JsonLd
             data={{
               "@type": "Organization",
-              ...(company.legalName ? { name: company.legalName } : {}),
+              name:
+                company.approved && company.legalName
+                  ? company.legalName
+                  : company.displayName,
               url: siteUrl,
-              ...(company.logoUrl ? { logo: company.logoUrl } : {}),
-              ...(company.email ? { email: company.email } : {}),
-              ...(company.address ? { address: company.address } : {}),
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "+6282214922270",
-                contactType: "sales",
-                areaServed: "ID",
-                availableLanguage: ["id", "en"],
-              },
-              // TODO: Add verified sameAs profiles when the owner supplies them.
+              ...(company.approved && company.logoUrl
+                ? { logo: company.logoUrl }
+                : {}),
+              ...(company.approved && company.email
+                ? { email: company.email }
+                : {}),
+              ...(company.approved && company.address
+                ? { address: company.address }
+                : {}),
+              ...(whatsappConfig.approved &&
+              /^[1-9]\d{7,14}$/.test(whatsappConfig.number)
+                ? {
+                    contactPoint: {
+                      "@type": "ContactPoint",
+                      telephone: `+${whatsappConfig.number}`,
+                      contactType: "sales",
+                      areaServed: "ID",
+                      availableLanguage: ["id", "en"],
+                    },
+                  }
+                : {}),
             }}
           />
           <a href="#main-content" className="skip-link">

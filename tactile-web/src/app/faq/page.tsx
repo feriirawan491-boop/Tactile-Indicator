@@ -1,4 +1,3 @@
-import { isPreview } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { getI18n } from "@/i18n/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -46,11 +45,6 @@ export default async function Faq() {
             "Ada yang ingin ditanyakan? Temukan jawaban seputar produk, pilihan model, dan cara memulai konsultasi di sini.",
           )}
         </p>
-        {isPreview && (
-          <span className="draft-badge">
-            {tr("JAWABAN DRAFT · MENUNGGU REVIEW KLIEN")}
-          </span>
-        )}
       </section>
       <div className="faq-page">
         <nav className="topic-nav" aria-label={tr("Kelompok pertanyaan")}>

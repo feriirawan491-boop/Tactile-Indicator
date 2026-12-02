@@ -1,114 +1,55 @@
-import { isPreview } from "@/config/site";
-import { getI18n } from "@/i18n/server";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { getI18n } from "@/i18n/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { TactileStudy } from "@/components/home/TactileStudy";
+import { ContactDetails } from "@/components/contact/ContactDetails";
 import { pageMetadata } from "@/lib/seo";
+import { rfqUrl } from "@/lib/rfq";
+
 export async function generateMetadata() {
   return pageMetadata(
     "Tentang kami",
-    "Kenali Tactile Indicator dan cara kami membantu Anda memahami produk, membandingkan spesifikasi, dan membahas kebutuhan jalur aksesibilitas.",
+    "Informasi kontak dan permintaan pengadaan tactile indicator untuk proyek.",
     "/tentang-kami",
   );
 }
-export default async function About() {
-  const { t: tr, href: localizeHref } = await getI18n();
 
+export default async function About() {
+  const { t, href } = await getI18n();
   return (
     <div className="container">
       <Breadcrumbs label="Tentang Kami" />
-      <section className="about-hero">
-        <p className="eyebrow">{tr("TENTANG TACTILE INDICATOR")}</p>
-        <h1>
-          {tr("BETTER ACCESS.")}
-          <br />
-          {tr("ONE STEP AT A TIME.")}
-        </h1>
-        <div className="about-lead">
-          <p>
-            {tr(
-              "Ruang yang mudah dinavigasi dimulai dari petunjuk yang jelas. Tactile Indicator membantu Anda mengenali pilihan penanda lantai untuk mendukung kebutuhan aksesibilitas proyek.",
-            )}
-          </p>
-          {isPreview && (
-            <span className="draft-badge">
-              {tr("PROFIL DRAFT · IDENTITAS MENUNGGU KONFIRMASI")}
-            </span>
-          )}
-        </div>
-      </section>
-      <div className="about-study">
-        <TactileStudy />
-      </div>
-      <section className="section narrative">
-        <p className="eyebrow">{tr("01 / FOKUS KAMI")}</p>
+      <section className="contact-hero contact-direct">
         <div>
-          <h2>
-            {tr("INFORMASI YANG JELAS.")}
-            <br />
-            {tr("PEMILIHAN YANG TERARAH.")}
-          </h2>
+          <h1>{t("Tentang Tactile Indicator")}</h1>
           <p>
-            {tr(
-              "Dari pola garis dan titik hingga pilihan pelat, stud, dan strip, kami membuat informasi produk lebih mudah dipahami agar Anda bisa membandingkan pilihan dengan percaya diri.",
+            {t(
+              "Kami membantu kontraktor, estimator, dan tim procurement menyiapkan kebutuhan tactile indicator untuk proyek.",
             )}
           </p>
+        </div>
+        <ContactDetails />
+      </section>
+      <section className="section b2b-resource">
+        <div>
+          <h2>{t("Spesifikasi dan sampel")}</h2>
           <p>
-            {tr(
-              "Punya denah, foto area, atau daftar kebutuhan? Bagikan melalui WhatsApp untuk membahas pilihan produk, ukuran, dan spesifikasi yang perlu diperhatikan.",
+            {t(
+              "Sertakan SKU dan kebutuhan spesifikasi untuk meminta sampel atau datasheet sebelum pengajuan material.",
             )}
           </p>
-          <Link href={localizeHref("/produk")} className="text-link">
-            {tr("Jelajahi produk")}
-            <ArrowUpRight size={18} />
+          <Link className="text-link" href={href(rfqUrl({ technical: true }))}>
+            {t("Minta sampel atau datasheet")} →
           </Link>
         </div>
-      </section>
-      <section className="section">
-        <p className="eyebrow">{tr("02 / PEMBAHASAN KEBUTUHAN")}</p>
-        <h2>
-          {tr("DARI KONTEKS")}
-          <br />
-          {tr("KE SPESIFIKASI.")}
-        </h2>
-        <div className="steps-grid three">
-          {[
-            [
-              "Diskusi kebutuhan",
-              "Kenali kebutuhan area Anda, foto atau denah, serta kebutuhan jalur.",
-            ],
-            [
-              "Pembahasan pilihan",
-              "Tinjau fungsi, material, dan spesifikasi produk yang relevan.",
-            ],
-            [
-              "Permintaan penawaran",
-              "Lanjutkan pembahasan kebutuhan melalui WhatsApp.",
-            ],
-          ].map(([t, d], i) => (
-            <div className="step" key={t}>
-              <span className="step-number">0{i + 1}</span>
-              <h3>{tr(t)}</h3>
-              <p>{tr(d)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="section contact-note">
         <div>
-          <p className="eyebrow">{tr("03 / LOKASI & KONTAK")}</p>
-          <h2>{tr("MARI TERHUBUNG.")}</h2>
-        </div>
-        <div>
+          <h2>{t("Administrasi pengadaan")}</h2>
           <p>
-            {tr(
-              "Mulai dari percakapan sederhana. Ceritakan lokasi penggunaan dan kebutuhan Anda melalui WhatsApp, lalu kita bahas pilihan produknya bersama.",
+            {t(
+              "Cantumkan lokasi, volume, jadwal, dan dokumen vendor yang dibutuhkan agar bisa dikonfirmasi bersama penawaran.",
             )}
           </p>
-          <Link className="text-link" href={localizeHref("/kontak")}>
-            {tr("Hubungi kami")}
-            <ArrowUpRight size={18} />
+          <Link className="text-link" href={href(rfqUrl())}>
+            {t("Isi formulir penawaran")} →
           </Link>
         </div>
       </section>

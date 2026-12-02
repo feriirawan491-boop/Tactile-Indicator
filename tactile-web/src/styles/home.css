@@ -436,3 +436,129 @@
   max-height: 180px;
   margin: -8px 0 24px;
 }
+
+.b2b-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #000;
+  color: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.b2b-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 480px;
+}
+
+.b2b-hero-copy {
+  padding-block: 44px;
+}
+
+.b2b-hero-copy h1 {
+  font-size: clamp(3.5rem, 6.1vw, 6rem);
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.b2b-hero-copy p {
+  color: inherit;
+  margin-top: 16px;
+  max-width: 35ch;
+}
+
+.b2b-hero-copy .hero-actions {
+  margin-top: 24px;
+}
+
+.b2b-hero-image {
+  position: absolute;
+  inset: 0 0 0 50%;
+  z-index: -1;
+}
+
+.b2b-hero-image img {
+  object-fit: cover;
+}
+
+.b2b-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #000, transparent 44%);
+}
+
+.b2b-hero-copy .button {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.b2b-hero-copy .button.outline {
+  background: transparent;
+  color: #fff;
+}
+
+.b2b-hero-copy .button:hover {
+  background: #ddd;
+  color: #000;
+}
+
+.b2b-featured {
+  padding-block: clamp(42px, 5vw, 72px);
+}
+
+.b2b-section-heading,
+.b2b-procurement-inner,
+.b2b-resource {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 40px;
+}
+
+.b2b-section-heading > a {
+  justify-self: end;
+  align-self: center;
+}
+
+.b2b-procurement {
+  background: #efefed;
+}
+
+.b2b-resource p,
+.b2b-procurement p {
+  max-width: 55ch;
+  margin-block: 10px 14px;
+}
+
+@media (max-width: 767px) {
+  .b2b-hero-inner,
+  .b2b-section-heading,
+  .b2b-procurement-inner,
+  .b2b-resource {
+    grid-template-columns: 1fr;
+  }
+
+  .b2b-hero-copy {
+    padding-block: 30px 12px;
+  }
+
+  .b2b-hero-image {
+    position: relative;
+    inset: auto;
+    width: 100vw;
+    margin-inline-start: calc(50% - 50vw);
+    aspect-ratio: 5 / 3;
+  }
+
+  .b2b-hero-image::after {
+    background: linear-gradient(180deg, #000, transparent 44%);
+  }
+
+  .b2b-section-heading > a {
+    justify-self: start;
+  }
+}

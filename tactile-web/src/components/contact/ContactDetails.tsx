@@ -23,11 +23,6 @@ export async function ContactDetails() {
             : company.displayName,
         )}
       </h2>
-      {!company.approved && (
-        <p className="draft-badge">
-          {tr("IDENTITAS PERUSAHAAN MENUNGGU KONFIRMASI")}
-        </p>
-      )}
       {wa && (
         <div className="contact-row">
           <MessageCircle size={20} />
@@ -72,9 +67,7 @@ export async function ContactDetails() {
       )}
       {!wa && !email && !address && !hours && (
         <p className="contact-pending">
-          {tr(
-            "Nomor WhatsApp, email, alamat, dan jam operasional belum dikonfirmasi. Tidak ada kontak sementara yang digunakan.",
-          )}
+          {tr("Kontak penjualan belum tersedia.")}
         </p>
       )}
     </div>

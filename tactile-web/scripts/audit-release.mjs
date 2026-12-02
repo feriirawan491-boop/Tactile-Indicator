@@ -27,6 +27,8 @@ for (const locale of ["", "/en"]) {
     "/produk",
     "/faq",
     "/kontak",
+    "/proyek",
+    "/proyek/trotoar",
     ...coreProducts.map((p) => `/produk/${p.slug}`),
   ]) {
     const r = await fetch(
@@ -81,7 +83,8 @@ const xml = await sitemap.text();
 assert.ok(!xml.includes("localhost") && !xml.includes("demo="));
 assert.ok(
   !xml.includes("/kebijakan-privasi") &&
-    !xml.includes("/panduan/perbedaan-guiding-dan-warning"),
+    xml.includes("/panduan/perbedaan-guiding-dan-warning") &&
+    xml.includes("/proyek/trotoar"),
 );
 for (const p of coreProducts) assert.ok(xml.includes(`/produk/${p.slug}`));
 const og = await fetch(new URL("/share?title=Tactile%20Indicator", base));
@@ -89,31 +92,30 @@ assert.equal(og.status, 200);
 assert.equal(og.headers.get("content-type"), "image/png");
 const bytes = new Uint8Array(await og.arrayBuffer());
 assert.deepEqual([...bytes.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
-for (const draft of [
-  "/kebijakan-privasi",
-  "/panduan/perbedaan-guiding-dan-warning",
-]) {
+for (const draft of ["/kebijakan-privasi"]) {
   const h = await (await fetch(new URL(draft, base))).text();
   assert.ok(/<meta name="robots" content="noindex, follow"/.test(h));
 }
-await mkdir("docs/qa/audit-2026-11-04", { recursive: true });
-await writeFile(
-  "docs/qa/audit-2026-11-04/release-report.json",
-  JSON.stringify(
-    {
-      runAt: new Date().toISOString(),
-      redirects: 74,
-      pageChecks: results.length,
-      robots: "passed",
-      sitemap: "passed",
-      socialPng: "passed",
-      draftIndexPolicy: "passed",
-      results,
-    },
-    null,
-    2,
-  ) + "\n",
-);
+if (process.env.QA_REPORT !== "off") {
+  await mkdir("docs/qa/audit-2026-11-04", { recursive: true });
+  await writeFile(
+    "docs/qa/audit-2026-11-04/release-report.json",
+    JSON.stringify(
+      {
+        runAt: new Date().toISOString(),
+        redirects: 74,
+        pageChecks: results.length,
+        robots: "passed",
+        sitemap: "passed",
+        socialPng: "passed",
+        draftIndexPolicy: "passed",
+        results,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+}
 console.log(
   `PASS: 74 redirects, ${results.length} metadata/schema pages, robots, sitemap, social PNG and draft index policy`,
 );

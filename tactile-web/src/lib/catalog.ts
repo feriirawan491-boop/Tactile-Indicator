@@ -15,16 +15,20 @@ export function normalizeFilters(
   };
   const fungsi = first("fungsi"),
     material = first("material");
+  const stainless =
+    !materialSlugs.includes(material) || material === "stainless-steel";
   return {
     fungsi: ["guiding", "warning"].includes(fungsi) ? fungsi : "",
     material: materialSlugs.includes(material) ? material : "",
     q: first("q").trim().slice(0, 100),
-    grade: ["304", "316", "316L"].includes(first("grade"))
-      ? first("grade")
-      : "",
-    finishing: ["black", "natural"].includes(first("finishing"))
-      ? first("finishing")
-      : "",
+    grade:
+      stainless && ["304", "316", "316L"].includes(first("grade"))
+        ? first("grade")
+        : "",
+    finishing:
+      stainless && ["black", "natural"].includes(first("finishing"))
+        ? first("finishing")
+        : "",
     urutan: ["az", "za"].includes(first("urutan")) ? first("urutan") : "",
     demo:
       !isPreview || first("demo") === ""

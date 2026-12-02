@@ -3,6 +3,7 @@ import { legacyProductRoutes } from "@/data/core-products";
 import { isPreview } from "@/config/site";
 import { getCatalog } from "@/data/catalog";
 import { functionCategories } from "@/data/function-categories";
+import { applications } from "@/data/applications";
 import { articles } from "@/data/articles";
 import { isDemoQuery } from "@/lib/catalog";
 import { stripLocalePath } from "@/i18n/core";
@@ -26,6 +27,13 @@ export function proxy(request: NextRequest) {
   if (mapping) {
     target.pathname = `${locale === "en" ? "/en" : ""}/produk/${mapping.target}`;
     target.searchParams.set("model", mapping.model);
+    redirect = true;
+  }
+  if (
+    path === "/produk/pelat-tactile-stainless-steel" &&
+    ["model-35", "model-36"].includes(target.searchParams.get("model") ?? "")
+  ) {
+    target.pathname = `${locale === "en" ? "/en" : ""}/produk/stud-stainless-steel`;
     redirect = true;
   }
   if (redirect) return NextResponse.redirect(target, 301);
@@ -52,6 +60,9 @@ export function proxy(request: NextRequest) {
         parts.length === 2 && catalog.products.some((p) => p.slug === parts[1]);
   } else if (parts[0] === "panduan" && parts.length > 1)
     exists = parts.length === 2 && articles.some((a) => a.slug === parts[1]);
+  else if (parts[0] === "proyek" && parts.length > 1)
+    exists =
+      parts.length === 2 && applications.some((a) => a.slug === parts[1]);
   const status = !exists || path === "/404" ? 404 : undefined;
   if (!exists) {
     const url = request.nextUrl.clone();

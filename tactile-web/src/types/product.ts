@@ -5,6 +5,7 @@ export interface ProductCardView {
   slug: string;
   name: string;
   englishName?: string;
+  sku?: string;
   legacySlugs?: string[];
   grades?: string[];
   finishes?: string[];
@@ -25,15 +26,14 @@ export interface ProductCardView {
     confirmBeforeOrder: string[];
   };
   dataKind?: "reference";
-  imageKind?: "generated" | "official";
+  imageKind?: "generated" | "official" | "supplied";
   gallery?: { src: string; alt: string }[];
   specs?: { label: string; value: string }[];
   variants?: {
     id: string;
     label: string;
     specs?: { label: string; value: string }[];
-    image?: { src: string; alt: string };
-    sourceUrl?: string;
+    image?: { src: string; alt: string; generated?: boolean };
     finishOptions?: string[];
     grades?: string[];
     finishes?: string[];

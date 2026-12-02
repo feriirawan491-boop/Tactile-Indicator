@@ -48,19 +48,24 @@ export async function FunctionPageView({
               catalogUrl({ fungsi: category.functionType, demo }),
             )}
           >
-            {tr("Lihat di katalog ↗")}
+            {tr("Lihat di katalog")} →
           </Link>
         </div>
         <div>
           {products[0]?.image ? (
-            <ProductImage image={products[0].image} />
+            <ProductImage
+              image={products[0].image}
+              focusGuiding={products[0].imageKind === "supplied"}
+            />
           ) : (
             <PatternPreview type={category.functionType} />
           )}
           <small className="media-caption">
             {tr(
               products[0]?.image
-                ? "ILUSTRASI AI · BUKAN FOTO PRODUK RESMI"
+                ? products[0].imageKind === "generated"
+                  ? "ILUSTRASI AI · BUKAN FOTO PRODUK RESMI"
+                  : "GAMBAR REFERENSI PRODUK"
                 : "DIAGRAM POLA · BUKAN FOTO PRODUK",
             )}
           </small>
@@ -89,7 +94,7 @@ export async function FunctionPageView({
                   `/produk/material/${m.slug}${demoSuffix(demo)}`,
                 )}
               >
-                {tr(m.name)} ↗
+                {tr(m.name)} →
               </Link>
             ))}
           </div>
@@ -109,10 +114,10 @@ export async function FunctionPageView({
           <p className="eyebrow">{tr("SEBELUM MENENTUKAN PILIHAN")}</p>
           <h2>{tr("PAHAMI FUNGSINYA.")}</h2>
           <Link className="text-link" href={localizeHref("/panduan")}>
-            {tr("Panduan tactile indicator ↗")}
+            {tr("Panduan tactile indicator")} →
           </Link>
           <Link className="text-link" href={localizeHref("/faq")}>
-            {tr("Pertanyaan umum ↗")}
+            {tr("Pertanyaan umum")} →
           </Link>
           <WhatsAppCTA
             label={`Tanya produk ${category.functionType}`}
@@ -159,9 +164,16 @@ export async function MaterialPageView({
         </div>
         {products[0]?.image && (
           <div>
-            <ProductImage image={products[0].image} />
+            <ProductImage
+              image={products[0].image}
+              focusGuiding={products[0].imageKind === "supplied"}
+            />
             <small className="media-caption">
-              {tr("ILUSTRASI AI · BUKAN SPESIFIKASI PRODUK RESMI")}
+              {tr(
+                products[0].imageKind === "generated"
+                  ? "ILUSTRASI AI · BUKAN SPESIFIKASI PRODUK RESMI"
+                  : "GAMBAR REFERENSI PRODUK",
+              )}
             </small>
           </div>
         )}
@@ -207,19 +219,19 @@ export async function MaterialPageView({
       )}
       {products.length > 0 && (
         <section className="section">
-          <h2>{tr(demo ? "CONTOH PRODUK." : "PRODUK YANG TERSEDIA.")}</h2>
+          <h2>{tr("Pilihan produk")}</h2>
           <ProductGrid products={products} demo={demo} />
           <div className="category-links">
             <Link href={localizeHref("/produk/fungsi/guiding-block")}>
-              {tr("Kenali fungsi guiding ↗")}
+              {tr("Kenali fungsi guiding")} →
             </Link>
             <Link href={localizeHref("/produk/fungsi/warning-block")}>
-              {tr("Kenali fungsi warning ↗")}
+              {tr("Kenali fungsi warning")} →
             </Link>
             <Link
               href={localizeHref(catalogUrl({ material: material.slug, demo }))}
             >
-              {tr("Buka katalog terfilter ↗")}
+              {tr("Buka katalog terfilter")} →
             </Link>
           </div>
         </section>
@@ -228,7 +240,7 @@ export async function MaterialPageView({
         <div>
           <h2>{tr("SESUAIKAN KEBUTUHAN.")}</h2>
           <Link className="text-link" href={localizeHref("/panduan")}>
-            {tr("Panduan pemilihan ↗")}
+            {tr("Panduan pemilihan")} →
           </Link>
           <WhatsAppCTA
             label={`Tanya produk ${material.name}`}

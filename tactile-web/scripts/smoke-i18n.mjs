@@ -10,6 +10,7 @@ const queue = [
   "/en/kebijakan-privasi",
   "/en/tentang-kami",
   "/en/panduan",
+  "/en/proyek",
 ];
 const seen = new Set(),
   rows = [];
@@ -22,7 +23,7 @@ while (queue.length) {
   const path = queue.shift();
   if (seen.has(path)) continue;
   seen.add(path);
-  assert.ok(seen.size < 90);
+  assert.ok(seen.size < 130, "Bilingual crawl exceeded safety limit");
   const r = await fetch(new URL(path, base), {
     signal: AbortSignal.timeout(15000),
   });
@@ -65,7 +66,10 @@ while (queue.length) {
     const href = decode(raw);
     if (href.startsWith("https://wa.me/")) {
       const wa = new URL(href);
-      assert.equal(wa.pathname, "/6281222952857");
+      assert.equal(
+        wa.pathname,
+        "/" + (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6282214922270"),
+      );
       const message = wa.searchParams.get("text");
       assert.ok(message?.startsWith("Hello"), `${path}: ${message}`);
     }
@@ -90,6 +94,7 @@ for (const path of [
   "/en/produk/missing",
   "/en/produk/material/missing",
   "/en/panduan/missing",
+  "/en/proyek/missing",
 ]) {
   const r = await fetch(new URL(path, base));
   const h = await r.text();
@@ -102,16 +107,19 @@ for (const path of [
 const id = await fetch(new URL("/", base));
 const idHtml = await id.text();
 assert.ok(
-  idHtml.includes('<html lang="id"') && idHtml.includes("PERMUKAAN KECIL."),
+  idHtml.includes('<html lang="id"') &&
+    idHtml.includes("Tactile indicator untuk proyek"),
 );
 rows.push({ path: "/", status: 200 });
-await mkdir("docs/qa", { recursive: true });
-await writeFile(
-  "docs/qa/latest-i18n-smoke.json",
-  JSON.stringify(
-    { runAt: new Date().toISOString(), checks: rows.length, rows },
-    null,
-    2,
-  ),
-);
+if (process.env.QA_REPORT !== "off") {
+  await mkdir("docs/qa", { recursive: true });
+  await writeFile(
+    "docs/qa/latest-i18n-smoke.json",
+    JSON.stringify(
+      { runAt: new Date().toISOString(), checks: rows.length, rows },
+      null,
+      2,
+    ),
+  );
+}
 console.log(rows.length, "bilingual route checks passed");

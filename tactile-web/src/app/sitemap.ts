@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl, siteIndexable } from "@/config/site";
 import { getCatalog } from "@/data/catalog";
+import { applications } from "@/data/applications";
 import { articles } from "@/data/articles";
 import { localeHref } from "@/i18n/core";
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kontak",
     "/faq",
     "/panduan",
+    "/proyek",
+    ...applications.map(({ slug }) => `/proyek/${slug}`),
     "/tentang-kami",
     ...products.map((p) => `/produk/${p.slug}`),
     ...materials.map((m) => `/produk/material/${m.slug}`),

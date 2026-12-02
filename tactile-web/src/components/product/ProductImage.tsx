@@ -4,12 +4,20 @@ import { useI18n } from "@/i18n/client";
 import Image from "next/image";
 import { useState } from "react";
 import type { ProductCardView } from "@/types/product";
-export function ProductImage({ image }: { image: ProductCardView["image"] }) {
+export function ProductImage({
+  image,
+  focusGuiding = false,
+}: {
+  image: ProductCardView["image"];
+  focusGuiding?: boolean;
+}) {
   const { t: tr } = useI18n();
 
   const [failed, setFailed] = useState(false);
   return (
-    <div className="product-media">
+    <div
+      className={focusGuiding ? "product-media focus-guiding" : "product-media"}
+    >
       {image && !failed ? (
         <>
           <Image

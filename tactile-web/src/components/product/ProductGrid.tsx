@@ -23,7 +23,6 @@ export async function ProductGrid({
     </div>
   ) : (
     <div className="catalog-empty">
-      <span className="large-index">∅</span>
       <h3>
         {tr(
           filtered
@@ -35,11 +34,11 @@ export async function ProductGrid({
         {tr(
           filtered
             ? "Coba kurangi filter atau gunakan kata kunci lain."
-            : "Produk akan ditampilkan setelah data resmi disetujui. Tidak ada stok atau spesifikasi yang diasumsikan.",
+            : "Hubungi kami untuk menanyakan produk dan ketersediaan.",
         )}
       </p>
       <Link className="text-link" href={localizeHref(resetHref)}>
-        {tr(filtered ? "Reset semua filter" : "Kembali ke katalog")} ↗
+        {tr(filtered ? "Reset semua filter" : "Kembali ke katalog")} →
       </Link>
     </div>
   );

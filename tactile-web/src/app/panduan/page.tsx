@@ -1,4 +1,3 @@
-import { isPreview } from "@/config/site";
 import { getI18n } from "@/i18n/server";
 import Link from "next/link";
 import { articles } from "@/data/articles";
@@ -31,24 +30,14 @@ export default async function Guides({
   return (
     <div className="container">
       <Breadcrumbs label="Panduan" />
-      <section className="catalog-hero">
-        <p className="eyebrow">{tr("JURNAL / BEKAL SEBELUM MEMILIH")}</p>
-        <h1>
-          {tr("PANDUAN")}
-          <br />
-          {tr("TACTILE INDICATOR.")}
-        </h1>
+      <header className="catalog-hero catalog-heading">
+        <h1>{tr("Panduan tactile indicator")}</h1>
         <p>
           {tr(
-            "Baru mengenal tactile indicator? Mulai di sini. Pelajari perbedaan pola garis dan titik, lalu gunakan checklist untuk menyiapkan kebutuhan proyek Anda.",
+            "Acuan jalur pemandu, pemilihan material, estimasi RAB, dan persiapan pemasangan.",
           )}
         </p>
-        {isPreview && (
-          <p className="draft-badge">
-            {tr("KONTEN DRAFT · MENUNGGU REVIEW KLIEN")}
-          </p>
-        )}
-      </section>
+      </header>
       <nav className="topic-nav" aria-label={tr("Topik panduan")}>
         <Link
           href={localizeHref("/panduan")}
@@ -68,17 +57,13 @@ export default async function Guides({
       </nav>
       {featured && (
         <section className="featured-article">
-          <p className="eyebrow">
-            {tr("PILIHAN EDITORIAL /")}
-            {tr(featured.topic.toUpperCase())}
-          </p>
           <h2>{tr(featured.title)}</h2>
           <p>{tr(featured.summary)}</p>
           <Link
             className="text-link"
             href={localizeHref(`/panduan/${featured.slug}`)}
           >
-            {tr("Mulai membaca ↗")}
+            {tr("Baca panduan")} →
           </Link>
         </section>
       )}
